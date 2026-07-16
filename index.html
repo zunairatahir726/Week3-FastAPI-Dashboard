@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Steel Energy Consumption Prediction</title>
+</head>
+<body>
+
+    <h1>Steel Energy Consumption Prediction</h1>
+    <p>Welcome to the Energy Prediction Dashboard.</p>
+
+    <form action="/predict" method="post">
+
+        <label>Lagging Current Reactive Power (kVarh):</label><br>
+        <input type="number" step="0.01" name="lagging_reactive" required><br><br>
+
+        <label>Leading Current Reactive Power (kVarh):</label><br>
+        <input type="number" step="0.01" name="leading_reactive" required><br><br>
+
+        <label>CO2 (tCO2):</label><br>
+        <input type="number" step="0.01" name="co2" required><br><br>
+
+        <label>Lagging Current Power Factor:</label><br>
+        <input type="number" step="0.01" name="lagging_pf" required><br><br>
+
+        <label>Leading Current Power Factor:</label><br>
+        <input type="number" step="0.01" name="leading_pf" required><br><br>
+
+        <label>NSM:</label><br>
+        <input type="number" name="nsm" required><br><br>
+
+        <label>Week Status (0 or 1):</label><br>
+        <input type="number" name="weekstatus" required><br><br>
+
+        <label>Day of Week:</label><br>
+        <input type="number" name="dayofweek" required><br><br>
+
+        <label>Load Type:</label><br>
+        <input type="number" name="loadtype" required><br><br>
+
+        <label>Hour:</label><br>
+        <input type="number" name="hour" required><br><br>
+
+        <label>Month:</label><br>
+        <input type="number" name="month" required><br><br>
+
+        <label>Power Factor Ratio:</label><br>
+        <input type="number" step="0.01" name="pf_ratio" required><br><br>
+
+        <button type="submit">Predict</button>
+
+    </form>
+
+    {% if prediction %}
+        <h2>Predicted Usage (kWh): {{ prediction }}</h2>
+    {% endif %}
+
+</body>
+</html>
